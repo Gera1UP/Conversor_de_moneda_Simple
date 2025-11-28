@@ -1,7 +1,6 @@
 package com.example.conversordemonedasimple;
 
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -10,11 +9,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.WindowInsetsControllerCompat;
 
 import org.json.JSONObject;
 
@@ -41,35 +35,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-        // Obtener el controlador de la ventana
-        WindowInsetsControllerCompat insetsController =
-                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-
-            // true: Hace los iconos negros para fondos claros
-            // false: Mantiene los iconosblancos (para fondos oscuros)
-            insetsController.setAppearanceLightStatusBars(true);
-
-        /*// Obtenerla vista raíz (root view) del layout
-        View rootView = findViewById(R.id.main);
-
-        // Aplicar el listener para manejar los insets de la ventana
-        ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, insets) -> {
-
-            // Obtener el tipo de insets que representan las barras del sistema (barra de estados y navegación)
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-
-            // Aplicar el relleno (padding) a la vista raíz
-            // El padding se aplica solo en los bordes que lo necesitan
-            v.setPadding(
-                    systemBars.left,
-                    systemBars.top,
-                    systemBars.right,
-                    systemBars.bottom
-            );
-
-            return insets;
-        });*/
 
         editMonto = findViewById(R.id.editTextMonto);
         spOrigen = findViewById(R.id.spinnerOrigen);
